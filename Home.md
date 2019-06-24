@@ -1,9 +1,11 @@
 Welcome to the XQuickEnergy wiki!  
+### 目录与文件
 sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sdcard  
 配置文件目录：sd卡目录/Android/data/pansong291.xposed.quickenergy  
 配置文件：配置文件目录/config.json  
 好友id列表文件：配置文件目录/friendId.list  
 
+### 配置文件
 配置文件是一个json格式文本，不知道json请自学。  
 最简单的配置如下所示：  
 ```java
@@ -42,4 +44,5 @@ sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sd
 }
 ```
 
+### 好友id列表文件
 好友id列表文件是收集到的用户id，只有偷取或帮收能量的好友才能获取到用户名，所以只有偷取或帮收能量时，好友id列表文件才会进行收集用户id。以文本方式打开这个文件就能看到用户id，请不要随意修改这个文件。
