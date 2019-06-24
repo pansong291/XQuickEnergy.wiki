@@ -8,37 +8,37 @@ sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sd
 最简单的配置如下所示：  
 ```java
 {
-"helpFriend":true,
-"dontCollectList":[],
-"dontHelpList":[]
+    "helpFriend":true,
+    "dontCollectList":[],
+    "dontHelpList":[]
 }
 ```
 `"helpFriend"`是帮好友收取能量的开关，`true`为开启，`false`为关闭。  
 `"dontCollectList"`是不偷取能量的好友名单，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列表，给个参考范例：  
 ```java
 "dontCollectList":[
-12345678910,
-10987654321,
-11223344556,
-13457892461
+    12345678910,
+    10987654321,
+    11223344556,
+    13457892461
 ]
 ```
 `"dontHelpList"`是不帮助收取的好友名单，填法同上。  
 配置文件总览：  
 ```java
 {
-"helpFriend":true,
-"dontCollectList":[
-12345678910,
-10987654321,
-11223344556,
-13457892461
-],
-"dontHelpList":[
-12345678910,
-10987654321,
-11223344556
-]
+    "helpFriend":true,
+    "dontCollectList":[
+        12345678910,
+        10987654321,
+        11223344556,
+        13457892461
+    ],
+    "dontHelpList":[
+         12345678910,
+         10987654321,
+         11223344556
+    ]
 }
 ```
 
