@@ -1,8 +1,10 @@
 Welcome to the XQuickEnergy wiki!  
 ### 激活与失效
 有Xposed环境，安装好模块后，重启手机，进入支付宝，打开蚂蚁森林界面。  
-如果弹出对话框告诉你正在偷取能量，那么软件即可正常使用；
-如果没有任何反应，那么要么是没激活，要么是失效了。激活问题自行解决；失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)及目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。
+如果弹出对话框告诉你正在偷取能量，那么软件即可正常使用；  
+如果没有任何反应，那么要么是没激活，要么是失效了。  
+激活问题自行解决；  
+失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)及目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。
 ### 目录与文件
 sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sdcard  
 配置文件目录：sd卡目录/Android/data/pansong291.xposed.quickenergy  
