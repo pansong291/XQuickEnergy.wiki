@@ -63,8 +63,10 @@ id列表文件示例：
 ### 关于启动蚂蚁森林界面
 android中有一种页面内跳转协议叫做`URL Scheme`，方便app页面内的跳转。  
 其中跳转到支付宝蚂蚁森林界面的scheme为`alipays://platformapi/startapp?appId=60000002`。  
-可以直接把上面这个url scheme复制到浏览器的网址输入框里，就能打开对应界面（需要注意的是，不要启用浏览器的搜索功能，而是将它直接作为网址），除非你没有安装支付宝。  
 在这个scheme里，支付宝使用appId这个参数来指定要打开的界面，这里的`60000002`就代表着`蚂蚁森林`的界面。更多的appId范例请参考[AppIdMap.txt](https://github.com/pansong291/XQuickEnergy/blob/master/AppIdMap.txt)文件，其中`?`和`null`表示未知；`args error`表示参数错误，需要其它更详细的参数；`new`表示新添加的还未测试的appId。
+
+网页调用示例：  
+[https://ds.alipay.com/?scheme=alipays://platformapi/startapp?appId=60000002](https://ds.alipay.com/?scheme=alipays://platformapi/startapp?appId=60000002)  
 
 安卓java代码调用示例：  
 ```java
