@@ -1,4 +1,6 @@
 Welcome to the XQuickEnergy wiki!  
+### 如何下载
+![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)
 ### 激活与失效
 有Xposed环境，安装好模块后，重启手机，进入支付宝，打开蚂蚁森林界面。  
 如果弹出对话框告诉你正在偷取能量，那么软件即可正常使用；  
