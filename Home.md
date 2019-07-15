@@ -6,12 +6,13 @@ Welcome to the XQuickEnergy wiki!
 如果弹出对话框告诉你正在偷取能量，那么软件即可正常使用；  
 如果没有任何反应，那么要么是没激活，要么是失效了。  
 激活问题自行解决；  
-失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)及[v1.0.4](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.4)是一个版本区，目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。
+失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)至[v1.0.4](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.4)是一个版本区，[v1.0.5](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.5)至目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。
 ### 目录与文件
 sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sdcard  
 配置文件目录：sd卡目录/Android/data/pansong291.xposed.quickenergy  
 配置文件：配置文件目录/config.json  
 id列表文件：配置文件目录/friendId.list  
+log文件：配置文件目录/energy.log
 
 ### 配置文件
 配置文件是一个json格式文本，不知道json请自学。  
@@ -19,11 +20,15 @@ id列表文件：配置文件目录/friendId.list
 ```java
 {
     "helpFriend":true,
+    "showMode":"dialog",
+    "recordLog":false,
     "dontCollectList":[],
     "dontHelpList":[]
 }
 ```
 `"helpFriend"`是帮好友收取能量的开关，`true`为开启，`false`为关闭。  
+`"showMode"`是展示模式，目前可填值只有`"dialog"`和`"toast"`。`"dialog"`为展示对话框，`"toast"`为展示Toast提示。  
+`"recordLog"`是记录日志文件的开关，`true`为开启，`false`为关闭。  
 `"dontCollectList"`是不偷取能量的好友名单，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列表，给个参考范例：  
 ```java
 "dontCollectList":[
@@ -38,6 +43,8 @@ id列表文件：配置文件目录/friendId.list
 ```java
 {
     "helpFriend":true,
+    "showMode":"dialog",
+    "recordLog":true,
     "dontCollectList":[
         12345678910,
         10987654321,
