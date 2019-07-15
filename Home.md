@@ -26,11 +26,10 @@ log文件：配置文件目录/energy.log
     "dontHelpList":[]
 }
 ```
-    `"helpFriend"`是帮好友收取能量的开关，`true`为开启，`false`为关闭。  
-    `"showMode"`是展示模式，目前可填值只有`"dialog"`和`"toast"`。`"dialog"`为展示对话框，`"toast"`为展示Toast提示。  
-
-    `"recordLog"`是记录日志文件的开关，`true`为开启，`false`为关闭。  
-    `"dontCollectList"`是不偷取能量的好友名单，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列表，给个参考范例：  
+`"helpFriend"`是帮好友收取能量的开关，`true`为开启，`false`为关闭。  
+`"showMode"`是展示模式，目前可填值只有`"dialog"`和`"toast"`。`"dialog"`为展示对话框，`"toast"`为展示Toast提示。  
+`"recordLog"`是记录日志文件的开关，`true`为开启，`false`为关闭。  
+`"dontCollectList"`是不偷取能量的好友名单，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列表，给个参考范例：  
 ```java
 "dontCollectList":[
     12345678910,
