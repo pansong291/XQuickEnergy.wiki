@@ -17,7 +17,7 @@ sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sd
 id列表文件：配置文件目录/friendId.list  
 log文件：配置文件目录/energy.log  
 
-<font color=red>注意！如果模块未激活，那么以上文件将不存在。</font>
+<font color="red">注意！如果模块未激活，那么以上文件将不存在。</font>
 
 ### 配置文件
 配置文件是一个json格式文本文件，不知道json请自学。  
