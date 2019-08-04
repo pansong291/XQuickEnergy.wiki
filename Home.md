@@ -1,4 +1,4 @@
-Welcome to the XQuickEnergy wiki!  
+此软件开源免费，如果你认为此软件对你有所帮助，或者你认为开发者为此软件的付出是值得的，你可以向开发者进行[捐赠](#wiki-footer)。
 
 ### 如何下载
 ![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)
