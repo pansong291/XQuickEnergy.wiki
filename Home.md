@@ -21,20 +21,46 @@ log文件：配置文件目录/energy.log
 
 ### 配置文件
 配置文件是一个json格式文本文件，不知道json请自学。  
-最简单的配置如下所示：  
+基本配置如下所示：  
 ```java
 {
-    "helpFriend":true,
-    "showMode":"dialog",
-    "recordLog":false,
-    "dontCollectList":[],
-    "dontHelpList":[]
+    "immediateEffect": true,
+    "showMode": DIALOG,
+    "recordLog": true,
+    "enableForest": true,
+    "enableFarm": true,
+    "collectEnergy": true,
+    "helpFriendCollect": true,
+    "dontCollectList": [],
+    "dontHelpCollectList": [],
+    "receiveForestTaskAward": true,
+    "waterFriendList": [],
+    "rewardFriend": true,
+    "sendBackAnimal": true,
+    "sendType": HIT,
+    "sendTypeExcludeList": [],
+    "recallAnimalType": ALWAYS,
+    "useNewEggTool": true,
+    "harvestProduce": true,
+    "donation": true,
+    "answerQuestion": true,
+    "receiveFarmTaskAward": true,
+    "receiveFarmToolReward": true,
+    "feedAnimal": true,
+    "useAccelerateTool": true,
+    "notifyFriend": true,
+    "feedFriendAnimalList": [],
+    "receivePoint": true
 }
 ```
-`"helpFriend"`是帮好友收取能量的开关，`true`为开启，`false`为关闭。  
-`"showMode"`是展示模式，目前可填值只有`"dialog"`和`"toast"`。`"dialog"`为展示对话框，`"toast"`为展示Toast提示。  
-`"recordLog"`是记录日志文件的开关，`true`为开启，`false`为关闭。  
-`"dontCollectList"`是不偷取能量的好友名单，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列表，给个参考范例：  
+`"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝(或重启手机)后才会重新加载配置文件。  
+`"showMode"`是展示模式，`DIALOG`为展示对话框，`TOAST`为展示Toast气泡。  
+`"recordLog"`是记录log(日志文件)的开关，布尔值，下同。  
+`"enableForest"`是启用森林功能的开关。  
+`"enableFarm"`是启用庄园功能的开关。  
+`"collectEnergy"`是收取能量的开关。  
+`"helpFriendCollect"`是帮好友收取能量的开关。  
+`"dontCollectList"`是不偷取能量的好友列表，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列，给个参考范例：  
 ```java
 "dontCollectList":[
     12345678910,
@@ -43,32 +69,34 @@ log文件：配置文件目录/energy.log
     13457892461
 ]
 ```
-`"dontHelpList"`是不帮助收取的好友名单，填法同上。  
+`"dontHelpCollectList"`是不帮收能量的好友列表，填用户id。  
+`"receiveForestTaskAward"`是领取森林任务奖励的开关。  
+`"waterFriendList"`是帮浇水的好友列表，填用户id。  
+`"rewardFriend"`是打赏好友的开关。当好友给你的小鸡喂食饲料后，你可以打赏好友0.05g鸡蛋。  
+`"sendBackAnimal"`是赶鸡的开关。  
+`"sendType"`是赶鸡方式，`HIT`为攻击小鸡，`NORMAL`为常规(不攻击小鸡)，以攻击方式赶鸡时，小鸡有一定概率掉落一半偷吃的饲料。  
+`"sendTypeExcludeList"`是赶鸡方式的排除列表，填用户id。若赶鸡方式为攻击小鸡，则在此列表中的好友小鸡将以不攻击的方式驱赶；若赶鸡方式为不攻击小鸡，则在此列表中的好友小鸡将以攻击的方式驱赶。  
+`"recallAnimalType"`是召回小鸡方式，`ALWAYS`为始终召回，`WHEN_THIEF`为作贼时召回，`WHEN_HUNGRY`为饥饿时召回，`NEVER`为不召回。这里解释一下带有`WHEN_`的选项，`WHEN_THIEF`是作贼时召回，即小鸡到好友庄园偷吃，包含蹭饭卡，不包含作客的情况(救济卡)；`WHEN_HUNGRY`不管作贼还是作客，只要小鸡在好友庄园里没有吃到饲料就会被召回。  
+`"useNewEggTool"`是使用新蛋卡的开关。  
+`"harvestProduce"`是收取爱心鸡蛋的开关。  
+`"donation"`是捐赠爱心鸡蛋的开关，默认5颗即捐。  
+`"answerQuestion"`是答题的开关。  
+`"receiveFarmTaskAward"`是领取庄园任务奖励的开关，即领取饲料。  
+`"receiveFarmToolReward"`是领取道具卡奖励的开关。  
+`"feedAnimal"`是喂鸡的开关。  
+`"useAccelerateTool"`是使用加速卡的开关。  
+`"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。  
+`"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id。  
+`"receivePoint"`是领取蚂蚁会员积分的开关。  
 
-配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机吧）才会生效。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
-
-配置文件总览：  
-```java
-{
-    "helpFriend":true,
-    "showMode":"dialog",
-    "recordLog":true,
-    "dontCollectList":[
-        12345678910,
-        10987654321,
-        11223344556,
-        13457892461
-    ],
-    "dontHelpList":[
-        12345678910,
-        10987654321,
-        11223344556
-    ]
-}
-```
+配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机吧）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
 
 ### id列表文件
-id列表文件是收集到的用户id的文本文件，只有偷取或帮收能量的好友才能获取到用户名，所以只有偷取或帮收能量时，id列表文件才会进行收集用户id。以文本方式打开这个文件就能看到用户id，请不要随意修改这个文件。  
+id列表文件是收集到的用户id的文本文件，只有进入好友的蚂蚁森林时才能获取到用户名，id列表文件才会进行收集用户id。以文本方式打开这个文件就能看到用户id，请不要随意修改这个文件。如果你非常确定某个用户id是某用户，而该用户又没有蚂蚁森林，这时你可以自行添加进该文件中，但是请注意格式，除了中文，其他符号全是英文符号，用户名后面一定要加上`(*)`，如下面的例子是合法的。  
+```java
+21809764934:王老(*)
+21807643156:*兰航(*)
+```
 id列表文件示例：  
 ```java
 12345678910:*明(135****9342)
@@ -78,12 +106,13 @@ id列表文件示例：
 ```
 
 ### log文件
-log文件是记录能量收取情况的文本文件，当`"recordLog"`的值为`true`时才会进行记录。  
+log文件是记录功能执行情况的文本文件，当`"recordLog"`的值为`true`时才会进行记录。  
 log文件示例：
 ```java
 2019-07-15 19:24:13  帮【*明】收取【3克】，UserID：12345678910，BubbleId：1603160757
 2019-07-15 19:24:14  偷取【*红】的能量【1克】，UserID：10987654321，BubbleId：2003076799
 2019-07-15 19:24:15  偷取【*小智】的能量失败，UserID：11223344556，BubbleId：2003141378
+2019-07-15 23:42:14  进入〔*梨微(181****1342)〕的蚂蚁森林
 
 ```
 
@@ -105,4 +134,17 @@ startActivity(intent);
 Shell 命令调用示例：  
 ```
 am start -a android.intent.action.VIEW -d alipays://platformapi/startapp?appId=60000002
+```
+
+### 关于启动蚂蚁庄园界面
+同上。
+
+### 关于启动蚂蚁会员领取积分界面
+同上。不过appId是蚂蚁会员的appId，另需额外的url参数来指定领取积分的界面。  
+其scheme为`alipays://platformapi/startapp?appId=20000160&url=/www/myPoints.html`。  
+需要注意的是，使用Shell命令调用时，需要将`&`符号转义为`\&`。  
+
+Shell 命令调用示例：  
+```
+am start -a android.intent.action.VIEW -d alipays://platformapi/startapp?appId=20000160\&url=/www/myPoints.html
 ```
