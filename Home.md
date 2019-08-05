@@ -137,10 +137,10 @@ am start -a android.intent.action.VIEW -d alipays://platformapi/startapp?appId=6
 ```
 
 ### 关于启动蚂蚁庄园界面
-同上。
+同上，只需更换appId即可。  
 
 ### 关于启动蚂蚁会员领取积分界面
-同上。不过appId是蚂蚁会员的appId，另需额外的url参数来指定领取积分的界面。  
+同上，不过appId是蚂蚁会员的appId，另需额外的url参数来指定领取积分的界面。  
 其scheme为`alipays://platformapi/startapp?appId=20000160&url=/www/myPoints.html`。  
 需要注意的是，使用Shell命令调用时，需要将`&`符号转义为`\&`。  
 
