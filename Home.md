@@ -54,7 +54,7 @@ log文件：配置文件目录/energy.log
 }
 ```
 `"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝(或重启手机)后才会重新加载配置文件。  
-`"showMode"`是展示模式，`DIALOG`为展示对话框，`TOAST`为展示Toast气泡。  
+`"showMode"`是展示模式，`DIALOG`为展示对话框，`TOAST`为展示Toast气泡，`NONE`为不展示。  
 `"recordLog"`是记录log(日志文件)的开关，布尔值，下同。  
 `"enableForest"`是启用森林功能的开关。  
 `"enableFarm"`是启用庄园功能的开关。  
@@ -77,12 +77,12 @@ log文件：配置文件目录/energy.log
 `"sendType"`是赶鸡方式，`HIT`为攻击小鸡，`NORMAL`为常规(不攻击小鸡)，以攻击方式赶鸡时，小鸡有一定概率掉落一半偷吃的饲料。  
 `"sendTypeExcludeList"`是赶鸡方式的排除列表，填用户id。若赶鸡方式为攻击小鸡，则在此列表中的好友小鸡将以不攻击的方式驱赶；若赶鸡方式为不攻击小鸡，则在此列表中的好友小鸡将以攻击的方式驱赶。  
 `"recallAnimalType"`是召回小鸡方式，`ALWAYS`为始终召回，`WHEN_THIEF`为作贼时召回，`WHEN_HUNGRY`为饥饿时召回，`NEVER`为不召回。这里解释一下带有`WHEN_`的选项，`WHEN_THIEF`是作贼时召回，即小鸡到好友庄园偷吃，包含蹭饭卡，不包含作客的情况(救济卡)；`WHEN_HUNGRY`不管作贼还是作客，只要小鸡在好友庄园里没有吃到饲料就会被召回。  
+`"receiveFarmToolReward"`是领取道具卡奖励的开关。  
 `"useNewEggTool"`是使用新蛋卡的开关。  
 `"harvestProduce"`是收取爱心鸡蛋的开关。  
 `"donation"`是捐赠爱心鸡蛋的开关，默认5颗即捐。  
 `"answerQuestion"`是答题的开关。  
 `"receiveFarmTaskAward"`是领取庄园任务奖励的开关，即领取饲料。  
-`"receiveFarmToolReward"`是领取道具卡奖励的开关。  
 `"feedAnimal"`是喂鸡的开关。  
 `"useAccelerateTool"`是使用加速卡的开关。  
 `"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。  
