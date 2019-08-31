@@ -4,23 +4,23 @@
 ![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)
 
 ### 激活与失效
-有Xposed环境，安装好模块后，重启手机，进入支付宝，打开蚂蚁森林界面。  
+有Xposed环境，安装好模块后（_点击下面蓝色链接的版本号即可进入对应版本的下载页_），重启手机，进入支付宝，打开蚂蚁森林界面。  
 如果弹出对话框告诉你正在偷取能量，那么软件即可正常使用；  
 如果没有任何反应，那么要么是没激活，要么是失效了。  
 激活问题自行解决；  
 失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)至[v1.0.4](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.4)是一个版本区，[v1.0.5](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.5)至目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。
 
 ### 目录与文件
-sd卡目录：默认是/storage/emulated/0，或者是/mnt/sdcard，或者是/sdcard  
-配置文件目录：sd卡目录/Android/data/pansong291.xposed.quickenergy  
-配置文件：配置文件目录/config.json  
-id列表文件：配置文件目录/friendId.list  
-log文件：配置文件目录/energy.log  
+_sd卡目录_：默认是`/storage/emulated/0`，或者是`/mnt/sdcard`，或者是`/sdcard`  
+_配置文件目录_：`sd卡目录/Android/data/pansong291.xposed.quickenergy`  
+_配置文件_：`配置文件目录/config.json`  
+_id列表文件_：`配置文件目录/friendId.list`  
+_log文件_：`配置文件目录/energy.log`  
 
-注意！如果模块未激活，那么以上文件将不存在。
+**注意！如果以上文件不存在，则说明模块未激活。**
 
 ### 配置文件
-配置文件是一个json格式文本文件，不知道json请自学。  
+_配置文件_ 是一个json格式文本文件，不知道json请自学。  
 基本配置如下所示：  
 ```java
 {
@@ -53,9 +53,9 @@ log文件：配置文件目录/energy.log
     "receivePoint": true
 }
 ```
-`"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝(或重启手机)后才会重新加载配置文件。  
+`"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝（不会重启支付宝就重启手机吧）后才会重新加载配置文件。  
 `"showMode"`是展示模式，`DIALOG`为展示对话框，`TOAST`为展示Toast气泡，`NONE`为不展示。  
-`"recordLog"`是记录log(日志文件)的开关，布尔值，下同。  
+`"recordLog"`是记录log（日志文件）的开关，布尔值，下同。  
 `"enableForest"`是启用森林功能的开关。  
 `"enableFarm"`是启用庄园功能的开关。  
 `"collectEnergy"`是收取能量的开关。  
@@ -74,9 +74,9 @@ log文件：配置文件目录/energy.log
 `"waterFriendList"`是帮浇水的好友列表，填用户id。  
 `"rewardFriend"`是打赏好友的开关。当好友给你的小鸡喂食饲料后，你可以打赏好友0.05g鸡蛋。  
 `"sendBackAnimal"`是赶鸡的开关。  
-`"sendType"`是赶鸡方式，`HIT`为攻击小鸡，`NORMAL`为常规(不攻击小鸡)，以攻击方式赶鸡时，小鸡有一定概率掉落一半偷吃的饲料。  
+`"sendType"`是赶鸡方式，`HIT`为攻击小鸡，`NORMAL`为常规（不攻击小鸡），以攻击方式赶鸡时，小鸡有一定概率掉落一半偷吃的饲料。  
 `"sendTypeExcludeList"`是赶鸡方式的排除列表，填用户id。若赶鸡方式为攻击小鸡，则在此列表中的好友小鸡将以不攻击的方式驱赶；若赶鸡方式为不攻击小鸡，则在此列表中的好友小鸡将以攻击的方式驱赶。  
-`"recallAnimalType"`是召回小鸡方式，`ALWAYS`为始终召回，`WHEN_THIEF`为作贼时召回，`WHEN_HUNGRY`为饥饿时召回，`NEVER`为不召回。这里解释一下带有`WHEN_`的选项，`WHEN_THIEF`是作贼时召回，即小鸡到好友庄园偷吃，包含蹭饭卡，不包含作客的情况(救济卡)；`WHEN_HUNGRY`不管作贼还是作客，只要小鸡在好友庄园里没有吃到饲料就会被召回。  
+`"recallAnimalType"`是召回小鸡方式，`ALWAYS`为始终召回，`WHEN_THIEF`为作贼时召回，`WHEN_HUNGRY`为饥饿时召回，`NEVER`为不召回。这里解释一下带有`WHEN_`的选项，`WHEN_THIEF`是作贼时召回，即小鸡到好友庄园偷吃，包含蹭饭卡，不包含作客的情况（救济卡）；`WHEN_HUNGRY`是饥饿时召回，即小鸡在好友庄园里挨饿（没有吃到饲料）就会被召回。  
 `"receiveFarmToolReward"`是领取道具卡奖励的开关。  
 `"useNewEggTool"`是使用新蛋卡的开关。  
 `"harvestProduce"`是收取爱心鸡蛋的开关。  
@@ -89,10 +89,10 @@ log文件：配置文件目录/energy.log
 `"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id。  
 `"receivePoint"`是领取蚂蚁会员积分的开关。  
 
-配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机吧）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
+配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
 
 ### id列表文件
-id列表文件是收集到的用户id的文本文件，只有进入好友的蚂蚁森林时才能获取到用户名，id列表文件才会进行收集用户id。以文本方式打开这个文件就能看到用户id，请不要随意修改这个文件。如果你非常确定某个用户id是某用户，而该用户又没有蚂蚁森林，这时你可以自行添加进该文件中，但是请注意格式，除了中文，其他符号全是英文符号，用户名后面一定要加上`(*)`，如下面的例子是合法的。  
+_id列表文件_ 是收集到的用户id的文本文件，只有进入好友的蚂蚁森林时才能获取到用户名，id列表文件才会进行收集用户id。以文本方式打开这个文件就能看到用户id，请不要随意修改这个文件。如果你非常确定某个用户id是某用户，而该用户又没有蚂蚁森林，这时你可以自行添加进该文件中，但是请注意格式，除了中文，其他符号全是英文符号，用户名后面一定要加上`(*)`，如下面的例子是合法的。  
 ```java
 21809764934:王老(*)
 21807643156:*兰航(*)
@@ -106,14 +106,14 @@ id列表文件示例：
 ```
 
 ### log文件
-log文件是记录功能执行情况的文本文件，当`"recordLog"`的值为`true`时才会进行记录。  
+_log文件_ 是记录功能执行情况的文本文件，当`"recordLog"`的值为`true`时才会进行记录。  
 log文件示例：
 ```java
 2019-07-15 19:24:13  帮【*明】收取【3克】，UserID：12345678910，BubbleId：1603160757
 2019-07-15 19:24:14  偷取【*红】的能量【1克】，UserID：10987654321，BubbleId：2003076799
-2019-07-15 19:24:15  偷取【*小智】的能量失败，UserID：11223344556，BubbleId：2003141378
-2019-07-15 23:42:14  进入〔*梨微(181****1342)〕的蚂蚁森林
-
+2019-07-15 19:24:15  【*小智】被能量保护罩保护着哟，UserID：11223344556，BubbleId：2003141378
+2019-07-15 23:42:14  进入【*梨微(181****1342)】的蚂蚁森林
+2019-07-15 23:43:21  进入〔*琪〕的蚂蚁庄园
 ```
 
 ### 关于启动蚂蚁森林界面
@@ -137,7 +137,7 @@ am start -a android.intent.action.VIEW -d alipays://platformapi/startapp?appId=6
 ```
 
 ### 关于启动蚂蚁庄园界面
-同上，只需更换appId即可。  
+同上，只需更换appId即可。更多的appId范例请参考[AppIdMap.txt](https://github.com/pansong291/XQuickEnergy/blob/master/AppIdMap.txt)文件。  
 
 ### 关于启动蚂蚁会员领取积分界面
 同上，不过appId是蚂蚁会员的appId，另需额外的url参数来指定领取积分的界面。  
