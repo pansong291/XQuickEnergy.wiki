@@ -81,7 +81,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"useNewEggTool"`是使用新蛋卡的开关。  
 `"harvestProduce"`是收取爱心鸡蛋的开关。  
 `"donation"`是捐赠爱心鸡蛋的开关，默认5颗即捐。  
-`"answerQuestion"`是答题的开关。  
+`"answerQuestion"`是答题的开关，并不是每次答题都能找到正确答案，当未找到正确答案时会给出答题提示，请根据提示自行作答，提示信息可以在对话框内或者 _log文件_ 内看到。  
 `"receiveFarmTaskAward"`是领取庄园任务奖励的开关，即领取饲料。  
 `"feedAnimal"`是喂鸡的开关。  
 `"useAccelerateTool"`是使用加速卡的开关。  
