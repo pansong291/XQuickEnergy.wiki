@@ -117,7 +117,7 @@ log文件示例：
 2019-07-15 23:43:21  进入〔*琪〕的蚂蚁庄园
 ```
 ### 运行日志文件
-_运行日志文件_ 是记录模块运行情况的文本文件，与模块管理器（`Xposed Installer`或者`EdXposed Installer`或者`EdXposed Manager`）中的模块日志相同，考虑到太极不对用户开放模块日志以及其他Xposed环境（如`Xpatch`），故单独打印，模块异常时请提供该日志文件。  
+_运行日志文件_ 是记录模块运行情况的文本文件，与模块管理器（`Xposed Installer`或者`EdXposed Installer`或者`EdXposed Manager`）中的模块日志相同，考虑到太极以及其他Xposed环境（如`Xpatch`）不对用户开放模块日志，故单独打印，模块异常时请提供该日志文件。  
 注意：此文件仅在`XQuickEnergy v1.1.6`版本之后才有。  
 
 ### 关于启动蚂蚁森林界面
