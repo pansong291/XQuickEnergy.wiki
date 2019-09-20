@@ -31,9 +31,14 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
     "enableForest": true,
     "enableFarm": true,
     "collectEnergy": true,
+    "returnWater30": 0,
+    "returnWater20": 0,
+    "returnWater10": 0,
     "helpFriendCollect": true,
     "dontCollectList": [],
     "dontHelpCollectList": [],
+    "onTimeCollect": true,
+    "timeInterval": 120000,
     "receiveForestTaskAward": true,
     "waterFriendList": [],
     "rewardFriend": true,
@@ -49,8 +54,8 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
     "receiveFarmToolReward": true,
     "feedAnimal": true,
     "useAccelerateTool": true,
-    "notifyFriend": true,
     "feedFriendAnimalList": [],
+    "notifyFriend": true,
     "receivePoint": true
 }
 ```
@@ -60,6 +65,9 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"enableForest"`是启用森林功能的开关。  
 `"enableFarm"`是启用庄园功能的开关。  
 `"collectEnergy"`是收取能量的开关。  
+`"returnWater30"`是偷X克返水30克的设置，当X等于0时不返水，当X大于0时，偷取到大于等于X克能量时返水30克。  
+`"returnWater20"`是偷X克返水20克的设置，同上。  
+`"returnWater10"`同上，返水10克。  
 `"helpFriendCollect"`是帮好友收取能量的开关。  
 `"dontCollectList"`是不偷取能量的好友列表，里面填用户id，不知道什么是用户id请继续往下看，其填写形式是个数据列，给个参考范例：  
 ```java
@@ -71,6 +79,8 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 ]
 ```
 `"dontHelpCollectList"`是不帮收能量的好友列表，填用户id。  
+`"onTimeCollect"`是后台定时收取的开关，该项变更后需要重启支付宝才生效，会在通知栏发送通知，请保持支付宝在后台活跃。  
+`"timeInterval"`是最大检测间隔，值为毫秒，每隔该时间检测一次能量，默认120000毫秒（2分钟）。  
 `"receiveForestTaskAward"`是领取森林任务奖励的开关。  
 `"waterFriendList"`是帮浇水的好友列表，填用户id。  
 `"rewardFriend"`是打赏好友的开关。当好友给你的小鸡喂食饲料后，你可以打赏好友0.05g鸡蛋。  
@@ -86,8 +96,8 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"receiveFarmTaskAward"`是领取庄园任务奖励的开关，即领取饲料。  
 `"feedAnimal"`是喂鸡的开关。  
 `"useAccelerateTool"`是使用加速卡的开关。  
-`"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。  
 `"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id。  
+`"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。  
 `"receivePoint"`是领取蚂蚁会员积分的开关。  
 
 配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
@@ -117,7 +127,7 @@ log文件示例：
 2019-07-15 23:43:21  进入〔*琪〕的蚂蚁庄园
 ```
 ### 运行日志文件
-_运行日志文件_ 是记录模块运行情况的文本文件，与模块管理器（`Xposed Installer`或者`EdXposed Installer`或者`EdXposed Manager`）中的模块日志相同，考虑到太极以及其他Xposed环境（如`Xpatch`）不对用户开放模块日志，故单独打印，模块异常时请提供该日志文件。  
+_运行日志文件_ 是记录模块运行情况的文本文件，与模块管理器（`Xposed Installer`或者`EdXposed Installer`或者`EdXposed Manager`）中的模块日志相同，考虑到太极以及其他Xposed环境（如`Xpatch`）不对用户开放模块日志，故单独打印，模块异常时请提供该日志文件。该文件达到30MB后会被删除重建。  
 注意：此文件仅在`XQuickEnergy v1.1.6`版本之后才有。  
 
 ### 关于启动蚂蚁森林界面
