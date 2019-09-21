@@ -56,6 +56,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
     "useAccelerateTool": true,
     "feedFriendAnimalList": [],
     "notifyFriend": true,
+    "dontNotifyFriendList": [],
     "receivePoint": true
 }
 ```
@@ -98,6 +99,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"useAccelerateTool"`是使用加速卡的开关。  
 `"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id。  
 `"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。  
+`"dontNotifyFriendList"`是不通知赶鸡的好友列表，在此列表中的好友若有其他小鸡偷吃饲料，也不会通知该好友。  
 `"receivePoint"`是领取蚂蚁会员积分的开关。  
 
 配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
