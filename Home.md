@@ -15,6 +15,7 @@ _sd卡目录_：默认是`/storage/emulated/0`，或者是`/mnt/sdcard`，或者
 _配置文件目录_：`sd卡目录/Android/data/pansong291.xposed.quickenergy`  
 _配置文件_：`配置文件目录/config.json`  
 _id列表文件_：`配置文件目录/friendId.list`  
+_统计文件_：`配置文件目录/statistics.json`  
 _log文件_：`配置文件目录/energy.log`  
 _运行日志文件_：`配置文件目录/runtime.log`  
 
@@ -117,6 +118,8 @@ id列表文件示例：
 11223344556:*小智(171****9840)
 13457892461:*段离(h5z***@sina.com)
 ```
+### 统计文件
+_统计文件_ 是统计能量收取、帮收和浇水情况的文本文件。在`XQuickEnergy v1.2.1`版本之后才有该文件，可在`XQE`软件内看到统计情况。  
 
 ### log文件
 _log文件_ 是记录功能执行情况的文本文件，当`"recordLog"`的值为`true`时才会进行记录。  
