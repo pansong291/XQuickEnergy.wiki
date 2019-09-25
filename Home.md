@@ -1,6 +1,7 @@
 此软件开源免费，如果你认为此软件对你有所帮助，或者你认为开发者为此软件的付出是值得的，你可以向开发者进行[捐赠](#wiki-footer)。
 
 ### 如何下载
+Github的文件下载如下图所示，也可以外链下载：[城通网盘](https://tc5.us/dir/21905475-35656884-e53fe4)  
 ![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)
 
 ### 激活与失效
@@ -28,33 +29,33 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 基本配置如下所示：  
 ```java
 {
-    "immediateEffect": true,
-    "showMode": DIALOG,
+    "immediateEffect": false,
     "recordLog": true,
-    "enableForest": true,
-    "enableFarm": true,
     "collectEnergy": true,
+    "timeInterval": 120000,
+    "advanceTime": 500,
+    "collectInterval": 100,
+    "collectTimeout": 2000,
     "returnWater30": 0,
     "returnWater20": 0,
     "returnWater10": 0,
     "helpFriendCollect": true,
     "dontCollectList": [],
     "dontHelpCollectList": [],
-    "onTimeCollect": true,
-    "timeInterval": 120000,
     "receiveForestTaskAward": true,
     "waterFriendList": [],
+    "enableFarm": true,
     "rewardFriend": true,
     "sendBackAnimal": true,
     "sendType": HIT,
-    "sendTypeExcludeList": [],
+    "dontSendFriendList": [],
     "recallAnimalType": ALWAYS,
+    "receiveFarmToolReward": true,
     "useNewEggTool": true,
     "harvestProduce": true,
     "donation": true,
     "answerQuestion": true,
     "receiveFarmTaskAward": true,
-    "receiveFarmToolReward": true,
     "feedAnimal": true,
     "useAccelerateTool": true,
     "feedFriendAnimalList": [],
@@ -64,11 +65,13 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 }
 ```
 `"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝（不会重启支付宝就重启手机吧）后才会重新加载配置文件。  
-`"showMode"`是展示模式，`DIALOG`为展示对话框，`TOAST`为展示Toast气泡，`NONE`为不展示。  
 `"recordLog"`是记录log（日志文件）的开关，布尔值，下同。  
-`"enableForest"`是启用森林功能的开关。  
-`"enableFarm"`是启用庄园功能的开关。  
-`"collectEnergy"`是收取能量的开关。  
+`"collectEnergy"`是收取能量的开关，后台定时收取会在通知栏发送通知，请保持支付宝在后台活跃，若不想收到通知，暂时的解决办法是，到手机系统设置里，找到支付宝的通知设置，关闭XQE的能量提醒通知，如下图。  
+![图片：关闭支付宝通知](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xqe_notification_channel.jpg)  
+`"timeInterval"`是最大检测间隔，值为毫秒，XQE软件内为单位分钟设置，每隔该时间检测一次能量，不影响秒偷，默认120000毫秒（2分钟），该项变更后需要重启支付宝才生效。确保支付宝能够常驻后台的话，该值尽量设置大一些，如5分钟，8分钟，主要是电量、流量，自己权衡。这里解释一下这个检测间隔的来由，蚂蚁森林里有个好友排行榜，排行榜有时候有个绿色小手的图标，表示有成熟的能量；有时候显示的数字，表示还有多少时间能量成熟。那么，XQE就延时这个时间，然后去收能量，就能做到蹲点秒偷。那如果排行榜里面没有数字了呢，XQE该怎么办？排行榜里没有数字了，是不是表示XQE不用再收取能量了？当然不是，那XQE该延时多长时间，再去检测能量呢？这就是这个检测间隔时间起到的作用了。所以这个值不要设置太小，请尽量以分钟起步。  
+`"advanceTime"`是提前时间，指对于一个能量球的成熟时间，相对其提前多少毫秒进行偷取，默认500毫秒。  
+`"collectInterval"`是收取间隔，指对于一个能量球，每次收取的间隔时间，默认100毫秒。  
+`"collectTimeout"`是收取超时，指对于一个能量球，偷取的超时时间，值为毫秒，默认2000毫秒（2秒），XQE软件内为单位秒设置。这3项设置都是对于一个能量球的偷取设置，提前500毫秒开始偷取，每次偷取延时100毫秒，直到偷取成功或者2秒超时。如果不想秒偷，请将检测间隔设置大一些，如5分钟、8分钟，提前时间设置大一些，如1500毫秒、2000毫秒，收取间隔设置大于收取超时，如1500毫秒，收取超时设置小于收取间隔，如1秒。  
 `"returnWater30"`是偷X克返水30克的设置，当X等于0时不返水，当X大于0时，偷取到大于等于X克能量时返水30克。  
 `"returnWater20"`是偷X克返水20克的设置，同上。  
 `"returnWater10"`同上，返水10克。  
@@ -83,28 +86,26 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 ]
 ```
 `"dontHelpCollectList"`是不帮收能量的好友列表，填用户id。  
-`"onTimeCollect"`是后台定时收取的开关，会在通知栏发送通知，请保持支付宝在后台活跃，若不想收到通知，暂时的解决办法是，到手机系统设置里，找到支付宝的通知设置，关闭XQE的能量提醒通知，如下图。  
-![图片：关闭支付宝通知](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xqe_notification_channel.jpg)  
-`"timeInterval"`是最大检测间隔，值为毫秒，每隔该时间检测一次能量，不影响秒偷，默认120000毫秒（2分钟），该项变更后需要重启支付宝才生效。确保支付宝能够常驻后台的话，该值尽量设置大一些，如5分钟，8分钟，主要是电量、流量，自己权衡。这里解释一下这个检测间隔的来由，蚂蚁森林里有个好友排行榜，排行榜有时候有个绿色小手的图标，表示有成熟的能量；有时候显示的数字，表示还有多少时间能量成熟。那么，XQE就延时这个时间，然后去收能量，就能做到蹲点秒偷。那如果排行榜里面没有数字了呢，XQE该怎么办？排行榜里没有数字了，是不是表示XQE不用再收取能量了？当然不是，那XQE该延时多长时间，再去检测能量呢？这就是这个检测间隔时间起到的作用了。所以这个值不要设置太小，请尽量以分钟起步。  
 `"receiveForestTaskAward"`是领取森林任务奖励的开关。  
 `"waterFriendList"`是帮浇水的好友列表，填用户id。  
+`"enableFarm"`是启用庄园功能的开关。  
 `"rewardFriend"`是打赏好友的开关。当好友给你的小鸡喂食饲料后，你可以打赏好友0.05g鸡蛋。  
-`"sendBackAnimal"`是赶鸡的开关。  
+`"sendBackAnimal"`是赶鸡的开关（救济卡不赶）。  
 `"sendType"`是赶鸡方式，`HIT`为攻击小鸡，`NORMAL`为常规（不攻击小鸡），以攻击方式赶鸡时，小鸡有一定概率掉落一半偷吃的饲料。  
-`"sendTypeExcludeList"`是赶鸡方式的排除列表，填用户id。若赶鸡方式为攻击小鸡，则在此列表中的好友小鸡将以不攻击的方式驱赶；若赶鸡方式为不攻击小鸡，则在此列表中的好友小鸡将以攻击的方式驱赶。  
+`"dontSendFriendList"`是不赶鸡的好友列表，填用户id。在此列表中的好友小鸡将不会驱赶。  
 `"recallAnimalType"`是召回小鸡方式，`ALWAYS`为始终召回，`WHEN_THIEF`为作贼时召回，`WHEN_HUNGRY`为饥饿时召回，`NEVER`为不召回。这里解释一下带有`WHEN_`的选项，`WHEN_THIEF`是作贼时召回，即小鸡到好友庄园偷吃，包含蹭饭卡，不包含作客的情况（救济卡）；`WHEN_HUNGRY`是饥饿时召回，即小鸡在好友庄园里挨饿（没有吃到饲料）就会被召回。  
-`"receiveFarmToolReward"`是领取道具卡奖励的开关。  
-`"useNewEggTool"`是使用新蛋卡的开关。  
+`"receiveFarmToolReward"`是领取道具卡奖励的开关，目前该项一天只领一次。  
+`"useNewEggTool"`是使用新蛋卡的开关，目前该项一天只用一次。  
 `"harvestProduce"`是收取爱心鸡蛋的开关。  
 `"donation"`是捐赠爱心鸡蛋的开关，默认5颗即捐。  
-`"answerQuestion"`是答题的开关，并不是每次答题都能找到正确答案，当未找到正确答案时会给出答题提示，请根据提示自行作答，提示信息可以在对话框内或者 _log文件_ 内看到。  
+`"answerQuestion"`是答题的开关，并不是每次答题都能找到正确答案，当未找到正确答案时会给出答题提示，请根据提示自行作答，提示信息可以在XQE软件内或者 _log文件_ 内看到，目前该项一天只答一次。  
 `"receiveFarmTaskAward"`是领取庄园任务奖励的开关，即领取饲料。  
 `"feedAnimal"`是喂鸡的开关。  
 `"useAccelerateTool"`是使用加速卡的开关。  
 `"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id。  
 `"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。默认通知赶鸡时不发送消息给好友。  
 `"dontNotifyFriendList"`是不通知赶鸡的好友列表，在此列表中的好友若有其他小鸡偷吃饲料，也不会通知该好友。  
-`"receivePoint"`是领取蚂蚁会员积分的开关。  
+`"receivePoint"`是领取蚂蚁会员积分的开关目前该项一天只领一次。  
 
 配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
 
