@@ -5,8 +5,8 @@ Github的文件下载如下图所示，也可以外链下载：[城通网盘](ht
 ![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)
 
 ### 激活与失效
-有Xposed环境，安装好模块后（_点击下面蓝色链接的版本号即可进入对应版本的下载页_），重启手机，进入支付宝，打开蚂蚁森林界面。  
-如果弹出对话框告诉你正在偷取能量，那么软件即可正常使用；  
+有Xposed环境，安装好模块后（_点击下面蓝色链接的版本号即可进入对应版本的下载页_），重启手机，进入支付宝。  
+如果状态栏发送了一条通知，等个5秒左右通知显示偷了多少，那么软件即可正常使用；  
 如果没有任何反应，那么要么是没激活，要么是失效了。  
 激活问题自行解决；  
 失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)至[v1.0.4](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.4)是一个版本区，[v1.0.5](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.5)至目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。  
