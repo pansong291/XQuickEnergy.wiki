@@ -152,7 +152,13 @@ _运行日志文件_ 是记录模块运行情况的文本文件，与模块管�
 注意：此文件仅在`XQuickEnergy v1.1.6`版本之后才有。  
 
 ### 关于支付宝后台被杀问题
-该问题目前可以通过使用`Xposed Edge Pro`软件来实现。
+该问题目前可以通过使用`Xposed Edge Pro`软件来实现。  
+在`Edge Pro`里的`应用状态触发`里找到支付宝，在其`结束`触发器下添加`Shell命令`：  
+```
+am startservice com.eg.android.AlipayGphone/com.alipay.android.launcher.service.LauncherService
+```
+如下图即可。  
+![填加shell命令图片](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xedgepro_alipay_service.png)  
 
 ### 关于启动蚂蚁森林界面
 android中有一种页面内跳转协议叫做`URL Scheme`，方便app页面内的跳转。  
