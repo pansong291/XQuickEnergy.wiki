@@ -1,8 +1,10 @@
 此软件开源免费，如果你认为此软件对你有所帮助，或者你认为开发者为此软件的付出是值得的，你可以向开发者进行[捐赠](#wiki-footer)。
 
 ### 如何下载
-Github的文件下载如下图所示，也可以外链下载：[城通网盘](https://tc5.us/dir/21905475-35656884-e53fe4)  
-![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)
+Github的文件下载如下图所示。  
+![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)  
+也可以通过外链下载：[城通网盘](https://tc5.us/dir/21905475-35656884-e53fe4)  
+在您分享文件给好友时，请使用城通网盘的链接分享，通过城通网盘下载，每一个有效下载都将给作者提供一点微薄的资金收入，当然可能会有一些广告影响下载体验，您也有自己的喜好和选择，感谢您的体谅与支持。  
 
 ### 激活与失效
 有Xposed环境，安装好模块后（_点击下面蓝色链接的版本号即可进入对应版本的下载页_），重启手机，进入支付宝。  
@@ -19,7 +21,7 @@ _配置文件目录_：`sd卡目录/Android/data/pansong291.xposed.quickenergy`
 _配置文件_：`配置文件目录/config.json`  
 _id列表文件_：`配置文件目录/friendId.list`  
 _统计文件_：`配置文件目录/statistics.json`  
-_log文件_：`配置文件目录/energy.log`  
+_log文件_：`配置文件目录/simple.log`  
 _运行日志文件_：`配置文件目录/runtime.log`  
 
 **注意！如果以上文件不存在，则说明模块未激活。**
@@ -61,7 +63,8 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
     "feedFriendAnimalList": [],
     "notifyFriend": true,
     "dontNotifyFriendList": [],
-    "receivePoint": true
+    "receivePoint": true,
+    "receivePointTime": 23
 }
 ```
 `"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝（不会重启支付宝就重启手机吧）后才会重新加载配置文件。  
@@ -69,7 +72,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"collectEnergy"`是收取能量的开关，后台定时收取会在通知栏发送通知，请保持支付宝在后台活跃，若不想收到通知，暂时的解决办法是，到手机系统设置里，找到支付宝的通知设置，关闭XQE的能量提醒通知，如下图。  
 ![图片：关闭支付宝通知](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xqe_notification_channel.jpg)  
 `"timeInterval"`是最大检测间隔，值为毫秒，XQE软件内为单位分钟设置，每隔该时间检测一次能量，不影响秒偷，默认120000毫秒（2分钟），该项变更后需要重启支付宝才生效。确保支付宝能够常驻后台的话，该值尽量设置大一些，如5分钟，8分钟，主要是电量、流量，自己权衡。这里解释一下这个检测间隔的来由，蚂蚁森林里有个好友排行榜，排行榜有时候有个绿色小手的图标，表示有成熟的能量；有时候显示的数字，表示还有多少时间能量成熟。那么，XQE就延时这个时间，然后去收能量，就能做到蹲点秒偷。那如果排行榜里面没有数字了呢，XQE该怎么办？排行榜里没有数字了，是不是表示XQE不用再收取能量了？当然不是，那XQE该延时多长时间，再去检测能量呢？这就是这个检测间隔时间起到的作用了。所以这个值不要设置太小，请尽量以分钟起步。  
-`"advanceTime"`是提前时间，指对于一个能量球的成熟时间，相对其提前多少毫秒进行偷取，默认500毫秒。  
+`"advanceTime"`是提前时间，指对于一个能量球的成熟时间，相对其提前多少毫秒进行偷取，默认500毫秒，在`XQE v1.2.4`版本以后，改值可以设成负数达到延时效果。  
 `"collectInterval"`是收取间隔，指对于一个能量球，每次收取的间隔时间，默认100毫秒，网速快的收取间隔稍大一些，如100~300毫秒，网速慢的应设置稍小一些，如1毫秒。  
 `"collectTimeout"`是收取超时，指对于一个能量球，偷取的超时时间，值为毫秒，默认2000毫秒（2秒），XQE软件内为单位秒设置。这3项设置都是对于一个能量球的偷取设置，提前500毫秒开始偷取，每次偷取延时100毫秒，直到偷取成功或者2秒超时。如果不想秒偷，请将检测间隔设置大一些，如5分钟、8分钟，提前时间设置大一些，如1500毫秒、2000毫秒，收取间隔设置大于收取超时，如1500毫秒，收取超时设置小于收取间隔，如1秒。  
 `"returnWater30"`是偷X克返水30克的设置，当X等于0时不返水，当X大于0时，偷取到大于等于X克能量时返水30克。  
@@ -87,7 +90,15 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 ```
 `"dontHelpCollectList"`是不帮收能量的好友列表，填用户id。  
 `"receiveForestTaskAward"`是领取森林任务奖励的开关。  
-`"waterFriendList"`是帮浇水的好友列表，填用户id。  
+`"waterFriendList"`是帮浇水的好友列表，填用户id和每天浇水次数，示例：  
+```java
+"waterFriendList":[
+    [
+        12345678910,
+        3
+    ]
+]
+```
 `"enableFarm"`是启用庄园功能的开关。  
 `"rewardFriend"`是打赏好友的开关。当好友给你的小鸡喂食饲料后，你可以打赏好友0.05g鸡蛋。  
 `"sendBackAnimal"`是赶鸡的开关（救济卡不赶）。  
@@ -102,10 +113,11 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"receiveFarmTaskAward"`是领取庄园任务奖励的开关，即领取饲料。  
 `"feedAnimal"`是喂鸡的开关。  
 `"useAccelerateTool"`是使用加速卡的开关。  
-`"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id。  
+`"feedFriendAnimalList"`是帮好友喂鸡列表，填用户id和每天帮喂次数。  
 `"notifyFriend"`是通知好友赶鸡的开关，默认当好友庄园有其他小鸡在偷吃并且饲料未吃完时才会通知，此时好友小鸡会给奖励饲料；若饲料已吃完则不通知，因为此时好友小鸡不会给奖励饲料。默认通知赶鸡时不发送消息给好友。  
 `"dontNotifyFriendList"`是不通知赶鸡的好友列表，在此列表中的好友若有其他小鸡偷吃饲料，也不会通知该好友。  
-`"receivePoint"`是领取蚂蚁会员积分的开关，目前该项一天只领一次。  
+`"receivePoint"`是领取蚂蚁会员积分的开关，`XQE v1.2.4`版本以后也同时会领取家庭积分，目前该项一天只领一次。  
+`"receivePointTime"`是领取积分的时间，24小时制，填0~23，默认为23，表示23点之后才开始领取积分。  
 
 配置文件填写完毕后，需要重启支付宝（不会重启支付宝就重启手机）才会生效，若开启即时生效功能则不需重启支付宝。如果还不能生效，请检查XQuickEnergy的版本是否支持配置文件中的相应功能。  
 
@@ -138,6 +150,9 @@ log文件示例：
 ### 运行日志文件
 _运行日志文件_ 是记录模块运行情况的文本文件，与模块管理器（`Xposed Installer`或者`EdXposed Installer`或者`EdXposed Manager`）中的模块日志相同，考虑到太极以及其他Xposed环境（如`Xpatch`）不对用户开放模块日志，故单独打印，模块异常时请提供该日志文件。该文件达到30MB后会被删除重建。  
 注意：此文件仅在`XQuickEnergy v1.1.6`版本之后才有。  
+
+### 关于支付宝后台被杀问题
+该问题目前可以通过使用`Xposed Edge Pro`软件来实现。
 
 ### 关于启动蚂蚁森林界面
 android中有一种页面内跳转协议叫做`URL Scheme`，方便app页面内的跳转。  
