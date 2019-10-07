@@ -12,7 +12,7 @@ Github的文件下载如下图所示。
 如果没有任何反应，那么要么是没激活，要么是失效了。  
 注意：安卓系统8以下的手机，该通知不会更新。  
 激活问题自行解决；  
-失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)至[v1.0.4](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.4)是一个版本区，[v1.0.5](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.5)至目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。  
+失效问题先看模块支不支持你所安装的支付宝版本，[v1.0.1](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.1)及以前是一个版本区，[v1.0.2](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.2)至[v1.0.4](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.4)是一个版本区，[v1.0.5](https://github.com/pansong291/XQuickEnergy/releases/tag/v1.0.5)至目前[最新版](https://github.com/pansong291/XQuickEnergy/releases)是一个版本区，能不能正常使用请自测。支付宝play版激活了但是功能没生效可能是支付宝的服务未启动，请先执行一次Shell来启动支付宝的服务，[点此查看Shell命令](#关于支付宝后台被杀问题)。关于以后的支付宝版本升级，如果发现模块失效，请到[issues](https://github.com/pansong291/XQuickEnergy/issues)进行反馈，能不能适配就看运气了。  
 
 定时收取能量是`XQuickEnergy v1.2.0`版本以后才有的功能，该功能启用后，只需要支付宝主界面常驻在后台即可，不需要进入森林界面。每隔检测间隔时间会发送通知，以表示后台收取正常工作，如果通知上显示的时间与系统时间相差大于检测间隔，则说明后台收取被中止，请重新进入支付宝主界面以激活后台收取功能，确保支付宝常驻后台。  
 
