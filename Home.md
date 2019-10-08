@@ -167,12 +167,12 @@ am startservice com.eg.android.AlipayGphone/com.alipay.android.launcher.service.
 ![填加shell命令图片](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xedgepro_alipay_service.png)  
 
 ### 关于切换小号
-切换小号之前，将收取能量开关关闭，然后重启支付宝即可。如果不想频繁重启支付宝，可以执行shell命令。
+切换小号之前，将收取能量开关关闭，然后重启支付宝即可。如果不想频繁重启支付宝，可以执行Shell命令。  
 销毁命令：
 ```
 am stopservice com.eg.android.AlipayGphone/com.alipay.android.launcher.service.LauncherService
 ```
-勾选`xqe`里面的`自动重启服务`，在MT管理器里创建个文件，命名为`stop.sh`，保存以上这条销毁命令。在你切换账号后，执行`stop.sh`即可。
+勾选`xqe`里面的`自动重启服务`，在`MT管理器`里创建个文件，命名为`stop.sh`，保存以上这条销毁命令。在你切换账号后，执行`stop.sh`即可。
 
 ### 关于启动蚂蚁森林界面
 android中有一种页面内跳转协议叫做`URL Scheme`，方便app页面内的跳转。  
