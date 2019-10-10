@@ -36,6 +36,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 {
     "immediateEffect": true,
     "recordLog": true,
+    "showToast": true,
     "autoRestart": true,
     "collectEnergy": true,
     "checkInterval": 120000,
@@ -51,6 +52,8 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
     "dontHelpCollectList": [],
     "receiveForestTaskAward": true,
     "waterFriendList": [],
+    "cooperateWater": true,
+    "cooperateWaterList": [],
     "enableFarm": true,
     "rewardFriend": true,
     "sendBackAnimal": true,
@@ -74,6 +77,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 ```
 `"immediateEffect"`是即时生效的开关，填布尔值，`true`为真，`false`为假，下同。若开启，则每次启动相应功能时重新加载最新的配置文件；若关闭，则重启支付宝（不会重启支付宝就重启手机吧）后才会重新加载配置文件。  
 `"recordLog"`是记录log（日志文件）的开关，布尔值，下同。  
+`"showToast"`是显示Toast气泡提示的开关，安卓系统8以下的设备，通知栏信息不能及时更新，故增加此设置，建议安卓系统8以下设备开启。  
 `"autoRestart"`是自动重启支付宝服务的开关，当前台服务被销毁时，会在1秒后尝试重新启动该服务，该项并不保证能够正常执行，也不保证能够达到常驻后台的目的。  
 `"collectEnergy"`是收取能量的开关，后台定时收取会在通知栏发送通知，请保持支付宝在后台活跃，若不想收到通知，暂时的解决办法是，到手机系统设置里，找到支付宝的通知设置，关闭XQE的能量提醒通知，如下图。  
 ![图片：关闭支付宝通知](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xqe_notification_channel.jpg)  
@@ -106,6 +110,8 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
     ]
 ]
 ```
+`"cooperateWater"`是森林合种浇水的开关。目前该项每隔一小时执行一次。  
+`"cooperateWaterList"`是森林合种浇水的列表，填合种id与浇水克数，填写方式参考`"waterFriendList"`，下同。必须设置浇水克数，且克数必须大于0才会进行浇水，如果设置克数大于今日浇水上限，则按照今日浇水上限浇水；如果用户总剩余能量不足设置克数，则按照总剩余能量浇水。  
 `"enableFarm"`是启用庄园功能的开关。  
 `"rewardFriend"`是打赏好友的开关。当好友给你的小鸡喂食饲料后，你可以打赏好友0.05g鸡蛋。  
 `"sendBackAnimal"`是赶鸡的开关（救济卡不赶）。  
