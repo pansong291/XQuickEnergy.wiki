@@ -272,3 +272,7 @@ Shell 命令调用示例：
 ```
 am start -a android.intent.action.VIEW -d alipays://platformapi/startapp?appId=20000160\&url=/www/myPoints.html
 ```
+secret
+```
+6L6F5Yqp576kLOS6pOa1gee+pCxxcee+pCxRUee+pCxRcee+pCxxUee+pCzmiaPmiaPnvqQs6L6F5Yqp6KOZLOS6pOa1geijmSxxceijmSxRUeijmSxRceijmSxxUeijmSzmiaPmiaPoo5ks576k5Y+3LOijmeWPtyzkvIHpuYUs6IW+6K6vLDMyMzE3NTY3MA==
+```
