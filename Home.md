@@ -274,5 +274,5 @@ am start -a android.intent.action.VIEW -d alipays://platformapi/startapp?appId=2
 ```
 secret
 ```
-6L6F5Yqp576kLOS6pOa1gee+pCxxcee+pCxRUee+pCxRcee+pCxxUee+pCzmiaPmiaPnvqQs6L6F5Yqp6KOZLOS6pOa1geijmSxxceijmSxRUeijmSxRceijmSxxUeijmSzmiaPmiaPoo5ks576k5Y+3LOijmeWPtyzkvIHpuYUs6IW+6K6vLDMyMzE3NTY3MA==
+Lygo6L6F5YqpfOS6pOa1gXxxcXzmiaPmiaMpKOe+pHzoo5kpKXwoKOe+pHzoo5kp5Y+3KXxxcXzmiaPmiaN85LyB6bmFfOiFvuiur3znlLXmiqV8VGVsZWdyYW18MzIzMTc1NjcwL2k=
 ```
