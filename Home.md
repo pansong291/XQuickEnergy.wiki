@@ -2,7 +2,7 @@
 
 ### 如何下载
 Github的文件下载如下图所示。  
-![图片：如何下载Github的release文件](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)  
+![图片：如何下载Github的release文件](https://pansong291.github.io/Pictures/github/pansong291/XQuickEnergy/HowToDownloadGithubAssets.jpg)  
 也可以通过外链下载：[城通网盘](https://tc5.us/dir/21905475-35656884-e53fe4)  
 在您分享文件给好友时，请使用软件作者的城通网盘链接分享，通过作者发布的城通网盘链接下载，每一个有效下载都将给作者提供一点微薄的资金收入，当然可能会有一些广告影响下载体验，您也有自己的喜好和选择，感谢您的体谅与支持。  
 
@@ -87,7 +87,7 @@ _配置文件_ 是一个json格式文本文件，不知道json请自学。
 `"stayAwake"`是保持唤醒的开关，若开启，则支付宝会一直保持设备处于唤醒状态，限制设备进入深度睡眠。关闭该项可节约电量，但设备进入睡眠状态时，后台任务将被挂起搁置，该项变更后需要重启支付宝才会生效。  
 `"autoRestart"`是自动重启支付宝服务的开关，当前台服务被销毁时，会在1秒后尝试重新启动该服务，该项并不保证能够正常执行，也不保证能够达到常驻后台的目的。  
 `"collectEnergy"`是收取能量的开关，后台定时收取会在通知栏发送通知，请保持支付宝在后台活跃，若不想收到通知，暂时的解决办法是，到手机系统设置里，找到支付宝的通知设置，关闭XQE的能量提醒通知，如下图。  
-![图片：关闭支付宝通知](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xqe_notification_channel.jpg)  
+![图片：关闭支付宝通知](https://pansong291.github.io/Pictures/github/pansong291/XQuickEnergy/xqe_notification_channel.jpg)  
 `"checkInterval"`是检测间隔，值为毫秒，XQE软件内为单位分钟设置，每隔该时间检测一次能量，不影响秒偷，默认120000毫秒（2分钟）。确保支付宝能够常驻后台的话，该值尽量设置大一些，如5分钟，8分钟，主要是电量、流量，自己权衡。该值不可为0，否则会发生除0异常。这里解释一下这个检测间隔的来由，蚂蚁森林里有个好友排行榜，排行榜有时候有个绿色小手的图标，表示有成熟的能量；有时候显示的数字，表示还有多少时间能量成熟。那么，XQE就延时这个时间，然后去收能量，就能做到蹲点秒偷。那如果排行榜里面没有数字了呢，XQE该怎么办？排行榜里没有数字了，是不是表示XQE不用再收取能量了？当然不是，那XQE该延时多长时间，再去检测能量呢？这就是这个检测间隔时间起到的作用了。所以这个值不要设置太小，请尽量以分钟起步。  
 `"threadCount"`是偷能量的线程数，指对于一个能量球，使用多少个线程同时去偷取，理论上越大能提高偷取成功的概率，实际上能提高手机负担和消耗电量，默认为1，为0时不会进行秒偷。  
 `"advanceTime"`是提前时间，指对于一个能量球的成熟时间，相对其提前多少毫秒进行偷取，默认500毫秒，在`XQE v1.2.4`版本以后，该值可以设成负数达到延时效果。  
@@ -230,7 +230,7 @@ _运行日志文件_ 是记录模块运行情况的文本文件，与模块管�
 am startservice com.eg.android.AlipayGphone/com.alipay.android.launcher.service.LauncherService
 ```
 如下图即可（执行Shell命令需要root权限）。  
-![填加shell命令图片](https://github.com/pansong291/Pictures/raw/master/github/pansong291/XQuickEnergy/xedgepro_alipay_service.png)  
+![填加shell命令图片](https://pansong291.github.io/Pictures/github/pansong291/XQuickEnergy/xedgepro_alipay_service.png)  
 
 ### 关于切换小号
 切换小号之前，将收取能量开关关闭，然后重启支付宝即可。如果不想频繁重启支付宝，可以执行Shell命令。  
